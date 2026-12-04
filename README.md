@@ -2,9 +2,9 @@
 
 弹窗终结者常驻菜单栏或系统托盘，识别促销、升级推介、教程、调查和网页浮层，也可以登记特定弹窗供下次自动处理。
 
-[下载 Mac 安装包 0.2.5（含 Safari 扩展）](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.5/Kill-Dialog-0.2.5-macos-universal.dmg) · [下载 Chrome / Edge 扩展 0.2.4](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.5/Kill-Dialog-0.2.4-browser.zip) · [发行说明与 SHA-256 校验值](https://github.com/fangzhouxiaohai/kill-dialog/releases/tag/v0.2.5)
+[下载 Mac 安装包 0.2.5（含 Safari 扩展）](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.5/Kill-Dialog-0.2.5-macos-universal.dmg) · [下载 Chrome / Edge 扩展 0.2.4](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.5/Kill-Dialog-0.2.4-browser.zip) · [macOS 与浏览器发行说明及 SHA-256 校验值](https://github.com/fangzhouxiaohai/kill-dialog/releases/tag/v0.2.5)
 
-[下载 Windows x64 0.2.5](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.5/Kill-Dialog-0.2.5-win-x64.zip) · [下载 Windows ARM64 0.2.5](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.5/Kill-Dialog-0.2.5-win-arm64.zip)
+[下载 Windows x64 0.2.6](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.6/Kill-Dialog-0.2.6-win-x64-self-contained.zip) · [下载 Windows ARM64 0.2.6](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.6/Kill-Dialog-0.2.6-win-arm64-self-contained.zip) · [Windows 发行说明与 SHA-256 校验值](https://github.com/fangzhouxiaohai/kill-dialog/releases/tag/v0.2.6)
 
 ## 开源协议与免责声明
 
@@ -36,17 +36,17 @@ Mac 包内含 Safari 网页扩展。Safari 网页处理默认自动选择：扩�
 
 Safari 可在桌面应用设置中切换网页处理方式。其他 Chromium 系浏览器默认交给扩展处理。桌面上按截图明确登记的规则单独生效。
 
-### Windows 0.2.5
+### Windows 0.2.6
 
-下载对应架构的 Windows ZIP 并解压。安装对应架构的 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0)，然后运行解压目录中的 `KillDialog.exe`。同一台电脑只保留一个实例，同一账号再次打开时显示原实例的托盘菜单。在托盘菜单进入「自动关闭」及分类开关。可登记当前弹窗或导入截图并框选图案。原生 UI 自动点击仍待 Windows 实机验证。
+下载对应架构的 Windows ZIP，将所有文件解压到同一个文件夹，然后运行 `KillDialog.exe`。压缩包自带 .NET 10 桌面运行时，无需另行安装。此版本为可执行文件、系统托盘和弹窗登记窗口添加了应用图标。同一台电脑只保留一个实例，同一账号再次打开时显示原实例的托盘菜单。在托盘菜单进入「自动关闭」及分类开关。可登记当前弹窗或导入截图并框选图案。原生 UI 自动点击仍待 Windows 实机验证。
 
 ### 构建
 
 ```bash
 app/macos/build.sh && app/macos/make-dmg.sh
 app/browser/build.sh
-dotnet publish app/windows/KillDialog.csproj -c Release -r win-x64 --self-contained false
-dotnet publish app/windows/KillDialog.csproj -c Release -r win-arm64 --self-contained false
+dotnet publish app/windows/KillDialog.csproj -c Release -r win-x64 --self-contained true
+dotnet publish app/windows/KillDialog.csproj -c Release -r win-arm64 --self-contained true
 ```
 
 本机 Mac 构建会复用用户专属的签名钥匙串，保存在 `~/Library/Application Support/KillDialog-Signing`。迁移构建机时需安全迁移该目录或使用原分发证书。`KD_MAC_SIGN_IDENTITY` 可指定已有的分发身份。本地签名包尚未进行 Apple 公证。
