@@ -9,11 +9,11 @@ namespace KillDialog;
 
 internal static class ScreenshotMatcher
 {
-    internal static RegisteredRule? Choose(string file, AppChoice[] apps)
+    internal static RegisteredRule? Choose(string file, AppChoice[] apps, Icon appIcon)
     {
         if (apps.Length == 0) throw new InvalidOperationException("请先打开需要登记的应用。");
         using var bitmap = new Bitmap(file);
-        using var form = new Form { Text = "登记截图中的弹窗", StartPosition = FormStartPosition.CenterScreen,
+        using var form = new Form { Text = "登记截图中的弹窗", Icon = appIcon, StartPosition = FormStartPosition.CenterScreen,
             ClientSize = new Size(720, 530), MinimizeBox = false };
         using var preview = new PictureBox { Image = bitmap, SizeMode = PictureBoxSizeMode.Zoom, Dock = DockStyle.Fill, Cursor = Cursors.Cross };
         var area = new TableLayoutPanel { ColumnCount = 1, RowCount = 4, Dock = DockStyle.Fill, Padding = new Padding(8) };

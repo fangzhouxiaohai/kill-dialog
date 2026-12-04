@@ -19,7 +19,9 @@ internal static class Program
             Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Tray(activation));
+            using var iconStream = typeof(Program).Assembly.GetManifestResourceStream("KillDialog.AppIcon.ico")!;
+            using var appIcon = new Icon(iconStream);
+            Application.Run(new Tray(activation, appIcon));
         });
         if (!first) activation?.Set();
     }
@@ -54,7 +56,7 @@ internal sealed class Tray : ApplicationContext
 
     private readonly System.Windows.Forms.Timer? activationTimer;
 
-    internal Tray(EventWaitHandle? activation)
+    internal Tray(EventWaitHandle? activation, Icon appIcon)
     {
         var mode = Mode.Observe;
         try
@@ -122,7 +124,7 @@ internal sealed class Tray : ApplicationContext
             status.Text = $"已识别 {monitor.Detected} · 已关闭 {monitor.Closed}";
             foreach (var entry in modes) entry.Item.Checked = entry.Mode == monitor.Mode;
         };
-        icon = new NotifyIcon { Icon = SystemIcons.Shield, Text = "Kill-Dialog", ContextMenuStrip = menu, Visible = true };
+        icon = new NotifyIcon { Icon = appIcon, Text = "Kill-Dialog", ContextMenuStrip = menu, Visible = true };
         if (activation is not null)
         {
             activationTimer = new System.Windows.Forms.Timer { Interval = 750 };
@@ -141,7 +143,7 @@ internal sealed class Tray : ApplicationContext
         if (picker.ShowDialog() != DialogResult.OK) return;
         try
         {
-            if (ScreenshotMatcher.Choose(picker.FileName, Registration.RunningApps()) is not { } rule) return;
+            if (ScreenshotMatcher.Choose(picker.FileName, Registration.RunningApps(), icon.Icon!) is not { } rule) return;
             registered.Save(rule);
             icon.ShowBalloonTip(2000, "Kill-Dialog", "已登记截图。", ToolTipIcon.Info);
         }
@@ -155,7 +157,7 @@ internal sealed class Tray : ApplicationContext
     {
         try
         {
-            if (Registration.Choose(lines, apps) is not { } rule) return;
+            if (Registration.Choose(lines, apps, icon.Icon!) is not { } rule) return;
             registered.Save(rule);
             icon.ShowBalloonTip(2000, "Kill-Dialog", "已登记弹窗。", ToolTipIcon.Info);
         }

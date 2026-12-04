@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 namespace KillDialog;
@@ -28,12 +29,12 @@ internal static class Registration
         return choices.Order(StringComparer.OrdinalIgnoreCase).Select(path => new AppChoice(path)).ToArray();
     }
 
-    internal static RegisteredRule? Choose(string[] lines, AppChoice[] apps)
+    internal static RegisteredRule? Choose(string[] lines, AppChoice[] apps, Icon appIcon)
     {
         if (lines.Length == 0) throw new InvalidOperationException("未找到足够长的弹窗文字。");
         if (apps.Length == 0) throw new InvalidOperationException("请先打开需要登记的应用。");
-        using var form = new Form { Text = "登记弹窗", StartPosition = FormStartPosition.CenterScreen,
-            ClientSize = new System.Drawing.Size(530, 320), MinimizeBox = false, MaximizeBox = false };
+        using var form = new Form { Text = "登记弹窗", Icon = appIcon, StartPosition = FormStartPosition.CenterScreen,
+            ClientSize = new Size(530, 320), MinimizeBox = false, MaximizeBox = false };
         var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(10), ColumnCount = 1, RowCount = 5 };
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));

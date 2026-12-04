@@ -7,9 +7,11 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.2.5</Version>
+    <Version>0.2.6</Version>
+    <ApplicationIcon>KillDialog.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="KillDialog.ico" LogicalName="KillDialog.AppIcon.ico" />
     <EmbeddedResource Include="../shared/policy.json" LogicalName="KillDialog.Policy.json" />
   </ItemGroup>
 </Project>
