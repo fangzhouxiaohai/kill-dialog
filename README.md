@@ -4,6 +4,8 @@
 
 [下载 Mac 安装包 0.2.5（含 Safari 扩展）](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.5/Kill-Dialog-0.2.5-macos-universal.dmg) · [下载 Chrome / Edge 扩展 0.2.4](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.5/Kill-Dialog-0.2.4-browser.zip) · [发行说明与 SHA-256 校验值](https://github.com/fangzhouxiaohai/kill-dialog/releases/tag/v0.2.5)
 
+[下载 Windows x64 0.2.5](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.5/Kill-Dialog-0.2.5-win-x64.zip) · [下载 Windows ARM64 0.2.5](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.5/Kill-Dialog-0.2.5-win-arm64.zip)
+
 ## 开源协议与免责声明
 
 弹窗终结者采用 MIT-0（MIT 无署名许可）。个人和企业均可免费使用、复制、修改、合并、发布、分发、再许可或销售本软件，也可以将其集成到闭源商业产品中。无需署名，无需公开修改后的源码。完整条款见 [LICENSE](./LICENSE)。
@@ -36,7 +38,7 @@ Safari 可在桌面应用设置中切换网页处理方式。其他 Chromium 系
 
 ### Windows 0.2.5
 
-按下方[构建步骤](#构建)生成 x64 或 ARM64 版本。安装对应架构的 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)，运行构建产物 `publish` 目录中的 `KillDialog.exe`。同一台电脑只保留一个实例，同一账号再次打开时显示原实例的托盘菜单。在托盘菜单进入「自动关闭」及分类开关。可登记当前弹窗或导入截图并框选图案。原生 UI 自动点击仍待 Windows 实机验证。
+下载对应架构的 Windows ZIP 并解压。安装对应架构的 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0)，然后运行解压目录中的 `KillDialog.exe`。同一台电脑只保留一个实例，同一账号再次打开时显示原实例的托盘菜单。在托盘菜单进入「自动关闭」及分类开关。可登记当前弹窗或导入截图并框选图案。原生 UI 自动点击仍待 Windows 实机验证。
 
 ### 构建
 
