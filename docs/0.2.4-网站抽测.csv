@@ -1,0 +1,144 @@
+﻿分组,样本 URL,HTTP,访问,类型,观察到的文字,初始可见控件,处置结果,初始所在框架,实际点击,扩展关闭计数（全页，同站各行可重复）
+新闻与杂志,https://www.theguardian.com/international,200,加载,Cookie 或隐私提示,"It's your choice When we make the Guardian available to you online, we and our partners may use cookies and similar technologies to help us to do this. Some are","partners / Store and/or access information on a device / Personalised advertising, advertising measurement, audience research a / Personalised content and content measurement / privacy policy / <span href=""true"" target=""_blank"" aria-label=""message-link"">cookie pol / Yes, I accept / No, thank you / Manage cookies",本地隐藏,sourcepoint.theguardian.com,,1
+新闻与杂志,https://www.bbc.com/news,200,加载,,,,无候选,,,0
+新闻与杂志,https://www.reuters.com,401,访问受限,,,,访问受限,,,0
+新闻与杂志,https://apnews.com,403,访问受限,,,,访问受限,,,0
+新闻与杂志,https://www.cnn.com,200,加载,,,,无候选,,,0
+新闻与杂志,https://www.nytimes.com,403,访问受限,,,,访问受限,,,0
+新闻与杂志,https://www.lemonde.fr,,访问错误,,,Error: page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://www.lemonde.fr/,访问错误,,,0
+新闻与杂志,https://www.spiegel.de,200,加载,,,,无候选,,,0
+新闻与杂志,https://www.nhk.or.jp,,访问错误,,,Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.nhk.or.jp/,访问错误,,,0
+新闻与杂志,https://www.aljazeera.com,200,加载,,,,无候选,,,0
+消费与零售,https://www.ikea.com/us/en/,200,加载,Cookie 或隐私提示,"IKEA US and our digital partners use cookies, pixels and similar technologies on this site. Some are strictly necessary to run the site and others are used for ","Privacy Policy / California Notice at Collection / Cookie Policy / Accept / Your privacy choices, Opens the preference center dialog",本地隐藏,top,,1
+消费与零售,https://www.glossier.com,429,访问受限,,,,访问受限,,,0
+消费与零售,https://www.nike.com,200,加载,,,,无候选,,,0
+消费与零售,https://www.adidas.com/us,403,访问受限,,,,访问受限,,,0
+消费与零售,https://www.sephora.com,403,访问受限,,,,访问受限,,,0
+消费与零售,https://www.allbirds.com,200,加载,地区或配送建议,Close Where are we shipping to? US SG SG Purchasing from your country's website is the best way to connect your feet to the world's most comfortable shoe.,Close / US / SG SG,点击关闭,top,Close,1
+消费与零售,https://www.patagonia.com,200,加载,,,,无候选,,,0
+消费与零售,https://www.uniqlo.com/us/en/,403,访问受限,,,,访问受限,,,0
+消费与零售,https://www.etsy.com,403,访问受限,,,,访问受限,,,0
+消费与零售,https://www.target.com,200,加载,,,,无候选,,,0
+企业与协作,https://www.intercom.com,200,加载,Cookie 或隐私提示,Introducing Fin 4. A major step toward a fully agentic customer experience. Learn more,Introducing Fin 4. A major step toward a fully agentic customer experi / Close banner,点击关闭,top,Close banner,1
+企业与协作,https://www.notion.com,200,加载,,,,无候选,,,0
+企业与协作,https://www.atlassian.com,200,加载,Cookie 或隐私提示,"This site uses cookies to improve your browsing experience, perform analytics and research, and conduct advertising. To change your preferences, click Manage pr","More information about your privacy, opens in a new tab / Manage preferences, Opens the preference center dialog / Reject all cookies / Accept all cookies / Close",本地隐藏,top,,1
+企业与协作,https://asana.com,200,加载,,,,无候选,,,0
+企业与协作,https://www.figma.com,200,加载,Cookie 或隐私提示,"This website uses cookies, pixel tags, and local storage for performance, personalization, and marketing purposes. We use our own cookies and some from third pa",Cookies settings / Allow all cookies / Do not allow cookies / Dismiss,本地隐藏,top,,1
+企业与协作,https://www.canva.com,200,加载,Cookie 或隐私提示,"But first, cookies 🍪 We use essential cookies to make Canva work. We’d like to use other cookies to improve and personalize your visit, tailor ads you see from",our cookie policy / Accept all cookies / Manage cookies,本地隐藏,top,,1
+企业与协作,https://www.dropbox.com,200,加载,,,,无候选,,,1
+企业与协作,https://www.hubspot.com,200,加载,Cookie 或隐私提示,× close We use cookies to improve HubSpot’s site. Some cookies are necessary for our website and services to function properly. Other cookies are optional and h,× close / Cookie Policy / Accept all / Decline all / Manage Cookies,本地隐藏,top,,1
+企业与协作,https://zoom.us,200,加载,,,,无候选,,,0
+企业与协作,https://slack.com,200,加载,Cookie 或隐私提示,"We use cookies to make your interactions with our website more meaningful. They help us better understand how our websites are used, so we can tailor content fo","Privacy Statement / Cookie Consent Manager. / Cookie Settings, Opens the preference center dialog / ACCEPT ALL COOKIES",本地隐藏,top,,1
+开发与文档,https://github.com,200,加载,,,,无候选,,,0
+开发与文档,https://developer.mozilla.org/en-US/,200,加载,,,,无候选,,,0
+开发与文档,https://stackoverflow.com,403,访问受限,,,,访问受限,,,0
+开发与文档,https://www.python.org,200,加载,,,,无候选,,,0
+开发与文档,https://nodejs.org/en,200,加载,,,,无候选,,,0
+开发与文档,https://react.dev,200,加载,,,,无候选,,,0
+开发与文档,https://www.rust-lang.org,200,加载,,,,无候选,,,0
+开发与文档,https://docs.docker.com,200,加载,,,,无候选,,,0
+开发与文档,https://kubernetes.io,200,加载,,,,无候选,,,0
+开发与文档,https://www.cloudflare.com,200,加载,,,,无候选,,,0
+教育与科学,https://www.coursera.org,200,加载,,,,无候选,,,0
+教育与科学,https://www.edx.org,200,加载,Cookie 或隐私提示,"We and our partners use cookies to enhance your experience on our site, analyse site usage, personalise ads, and provide social media features. You can withdraw",Cookies Settings / Decline Optional Cookies / Accept All Cookies / Close,本地隐藏,top,,1
+教育与科学,https://www.khanacademy.org,200,加载,Cookie 或隐私提示,Use of cookies Cookies are small files placed on your device that collect information when you use Khan Academy. Strictly necessary cookies are used to make our,cookie policy / Accept All Cookies / Strictly Necessary Only / Cookies Settings,本地隐藏,top,,1
+教育与科学,https://ocw.mit.edu,200,加载,,,,无候选,,,0
+教育与科学,https://www.duolingo.com,200,加载,,,,无候选,,,0
+教育与科学,https://www.nature.com,200,加载,Cookie 或隐私提示,"Your privacy, your choice We use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of content,",privacy policy / Manage preferences / Accept all cookies / Reject optional cookies,仍可见,top,,0
+教育与科学,https://www.science.org,403,访问受限,,,,访问受限,,,0
+教育与科学,https://arxiv.org,200,加载,,,,无候选,,,0
+教育与科学,https://www.nasa.gov,200,加载,,,,无候选,,,0
+教育与科学,https://www.esa.int,200,加载,Cookie 或隐私提示,"We use cookies which are essential for you to access our website and/or to provide you with our services, enable you to share our website content via your socia",Accept all cookies / Accept only essential cookies / See our cookie notice / Accept only essential cookies,本地隐藏,top,,1
+旅行与出行,https://www.booking.com,202,加载,登录或会员邀请,"Sign in, save money Sign in to save 10% or more with a free Booking.com membership Sign in or register",Dismiss sign-in info. / Sign in or register,点击关闭,top,Dismiss sign-in info.,1
+旅行与出行,https://www.airbnb.com,200,加载,促销或推广,Get $25 SGD off your getaway For new guests in selected countries only. Terms apply Log in to claim offer,Close / Terms apply / Log in to claim offer,点击关闭,top,Close,1
+旅行与出行,https://www.tripadvisor.com,403,访问受限,,,,访问受限,,,0
+旅行与出行,https://www.lonelyplanet.com,200,加载,,,,无候选,,,0
+旅行与出行,https://www.expedia.com,429,访问受限,,,,访问受限,,,0
+旅行与出行,https://www.skyscanner.com,200,加载,,,,无候选,,,0
+旅行与出行,https://www.amtrak.com,200,加载,Cookie 或隐私提示,"By clicking “Allow All Cookies”, you agree to the storing of cookies on your device to enhance site navigation, analyze site usage, and assist in our marketing ","More information about your privacy, opens in a new tab / Customize Settings / Disable All / Allow All / Close",本地隐藏,top,,1
+旅行与出行,https://www.bahn.de,200,加载,,,,无候选,,,0
+旅行与出行,https://www.japan-guide.com,200,加载,,,,无候选,,,0
+旅行与出行,https://www.qantas.com,200,加载,,,,无候选,,,0
+社区与影音,https://www.reddit.com,403,访问受限,,,,访问受限,,,0
+社区与影音,https://www.youtube.com,200,加载,,,,无候选,,,0
+社区与影音,https://www.twitch.tv,200,加载,,,,无候选,,,0
+社区与影音,https://vimeo.com,200,加载,,,,无候选,,,1
+社区与影音,https://www.imdb.com,403,访问受限,,,,访问受限,,,0
+社区与影音,https://soundcloud.com,200,加载,Cookie 或隐私提示,"Keep the scene alive & your vibe fresh SoundCloud thrives on unique voices and a vibrant community. When you accept, you will get personalized ads and track rec","Privacy Policy / List of Partners / I accept / Reject all / Manage preferences, Opens the preference center dialog",本地隐藏,top,,1
+社区与影音,https://www.pinterest.com,200,加载,对照：滚动到下一节的导航按钮,See what’s new,See what’s new,对照保留,top,,0
+社区与影音,https://www.deviantart.com,200,加载,登录或会员邀请,"Join the world's largest art community. We use cookies to remember your site settings and preferences, as detailed in our Privacy Policy. Log In Join or",Privacy Policy / Log In / Join / Apple / Facebook,本地隐藏,top,,1
+社区与影音,https://www.goodreads.com,202,加载,,,,无候选,,,0
+社区与影音,https://letterboxd.com,403,访问受限,,,,访问受限,,,0
+设计与文化,https://www.behance.net,,访问错误,,,Error: page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://www.behance.net/,访问错误,,,0
+设计与文化,https://dribbble.com,202,加载,促销或推广,Get 20% off your first payment for design and development services on Dribbble. Use code WELCOME20 🎉 Get Started,Get Started,本地隐藏,top,,1
+设计与文化,https://www.awwwards.com,,访问错误,,,Error: page.goto: net::ERR_CONNECTION_CLOSED at https://www.awwwards.com/,访问错误,,,0
+设计与文化,https://www.dezeen.com,403,访问受限,,,,访问受限,,,0
+设计与文化,https://www.archdaily.com,200,加载,Cookie 或隐私提示,"By using ArchDaily, you agree to our Terms of Use, Privacy Policy and Cookie Policy. If you want to make the best of your experience on our site, sign-up. I ACC",Terms of Use / Privacy Policy / Cookie Policy / sign-up / I ACCEPT,本地隐藏,top,,1
+设计与文化,https://www.moma.org,403,访问受限,,,,访问受限,,,0
+设计与文化,https://www.tate.org.uk,200,加载,,,,无候选,,,0
+设计与文化,https://www.metmuseum.org,429,访问受限,,,,访问受限,,,0
+设计与文化,https://www.si.edu,403,访问受限,,,,访问受限,,,0
+设计与文化,https://www.louvre.fr/en,200,加载,Cookie 或隐私提示,"DEAR VISITORS, This site uses cookies, installed by the Musée du Louvre or by third parties, to improve your browsing experience. For more information on the pu","Find out more / Manage preferences / Reject everything, except technical cookies / Allow all cookies",本地隐藏,top,,1
+中文与亚洲站点,https://www.zhihu.com,200,加载,,,,无候选,,,0
+中文与亚洲站点,https://www.csdn.net,200,加载,对照：站点导航,首页 博客 下载 学习 社区 模型市场 AI搜索 AtomGit InsCode 技术会议 墨衍 MoGrow 订阅 关注 收藏 历史 会员中心 创作中心 我的算力 联系我们 工作时间: 8:30 - 22:00 客服电话: 400-660-0108 kefu@csdn.net在线客服 关于我们招贤纳士商务合作寻求报道,首页 / 博客 / 下载 / 学习 / 社区 / 模型市场 / AI搜索 / AtomGit / InsCode / 技术会议,对照保留,top,,0
+中文与亚洲站点,https://www.bilibili.com,200,加载,登录或会员邀请,登录后你可以: 免费看高清视频 多端同步播放记录 发表弹幕/评论 热门番剧影视看不停 立即登录 首次使用？点我注册,,本地隐藏,top,,1
+中文与亚洲站点,https://www.douban.com,200,加载,,,,无候选,,,0
+中文与亚洲站点,https://www.sina.com.cn,200,加载,,,,无候选,,,0
+中文与亚洲站点,https://www.sohu.com,200,加载,,,,无候选,,,0
+中文与亚洲站点,https://www.163.com,200,加载,,,,无候选,,,0
+中文与亚洲站点,https://www.yahoo.co.jp,200,加载,,,,无候选,,,0
+中文与亚洲站点,https://www.rakuten.co.jp,200,加载,,,,无候选,,,0
+中文与亚洲站点,https://www.naver.com,200,加载,,,,无候选,,,0
+公共服务与参考,https://www.wikipedia.org,200,加载,,,,无候选,,,0
+公共服务与参考,https://archive.org,200,加载,,,,无候选,,,0
+公共服务与参考,https://www.britannica.com,403,访问受限,,,,访问受限,,,0
+公共服务与参考,https://www.openstreetmap.org,200,加载,,,,无候选,,,0
+公共服务与参考,https://www.gov.uk,200,加载,,,,无候选,,,0
+公共服务与参考,https://www.service-public.fr,200,加载,Cookie 或隐私提示,Ce site utilise des cookies permettant de visualiser des contenus et d'améliorer le fonctionnement grâce aux statistiques de navigation. Si vous cliquez sur « A,Accepter les cookies / Refuser les cookies / Personnaliser les cookies,本地隐藏,top,,1
+公共服务与参考,https://www.un.org,403,访问受限,,,,访问受限,,,0
+公共服务与参考,https://www.who.int,200,加载,对照：搜索入口,Search,Search,对照保留,top,,0
+公共服务与参考,https://www.loc.gov,200,加载,促销或推广,Close It's your story. Preserve it. Give now and DOUBLE your impact. Donate,Close / Donate,点击关闭,top,Close,1
+公共服务与参考,https://www.weather.gov,200,加载,,,,无候选,,,0
+食品与生活,https://www.lego.com/en-us,403,访问受限,,,,访问受限,,,0
+食品与生活,https://www.crocs.com,200,加载,Cookie 或隐私提示,"We use technology on this site that collects data from and about you, which we and our vendors may use to provide, improve, and personalize our products and ser",Privacy Policy / your privacy choices. / Close cookie banner,本地隐藏,top,,1
+食品与生活,https://www.lush.com/us/en_us,403,访问受限,,,,访问受限,,,0
+食品与生活,https://www.decathlon.com,200,加载,Cookie 或隐私提示,"Cookie consent We and our partners, including Shopify, use cookies and other technologies to personalize your experience, show you ads, and perform analytics, a",Privacy Policy / Manage preferences / Accept / Decline,本地隐藏,top,,2
+食品与生活,https://www.decathlon.com,200,加载,地区或配送建议,"Looks like you're outside the U.S. For the best shopping experience, we recommend browsing your local Decathlon site. You can choose your country from our full ",Select Your Country / Stay on U.S. Site,点击关闭,top,Stay on U.S. Site,2
+食品与生活,https://www.rei.com,,访问错误,,,Error: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.rei.com/,访问错误,,,0
+食品与生活,https://www.underarmour.com,200,加载,地区或配送建议,Close Dialog Are you on the right Under Armour site? Please select the location you would like for us to ship to. United States sg See All,Close Dialog / us / sg / See All,点击关闭,top,Close Dialog,3
+食品与生活,https://www.underarmour.com,200,加载,促销或推广,CYBER WEEK ENDS TOMORROW! GET 30-50% OFF SITEWIDE with code CYBER. 01 day : 14 hours : 14 mins : 38 secs,Category Search Link,本地隐藏,top,,3
+食品与生活,https://www.underarmour.com,200,加载,Cookie 或隐私提示,We use cookies to improve and tailor your experience. MODIFY I ACCEPT,MODIFY / I ACCEPT,本地隐藏,top,,3
+食品与生活,https://www.williams-sonoma.com,403,访问受限,,,,访问受限,,,0
+食品与生活,https://www.kingarthurbaking.com,200,加载,促销或推广,FREE SHIPPING ON $75+ ORDERS — PLUS UP TO 70% OFF Our Locations Baker's Rewards,FREE SHIPPING ON $75+ ORDERS — PLUS UP TO 70% OFF / Our Locations / Baker's Rewards,促销文案已隐藏，邻近控件保留,top,,1
+食品与生活,https://www.epicurious.com,200,加载,,,,无候选,,,0
+食品与生活,https://www.seriouseats.com,403,访问受限,,,,访问受限,,,0
+出版与创意,https://www.theatlantic.com,403,访问受限,,,,访问受限,,,0
+出版与创意,https://www.wired.com,200,加载,,,,无候选,,,0
+出版与创意,https://www.newyorker.com,200,加载,,,,无候选,,,0
+出版与创意,https://www.smithsonianmag.com,403,访问受限,,,,访问受限,,,0
+出版与创意,https://www.blender.org,403,访问受限,,,,访问受限,,,0
+出版与创意,https://www.pexels.com,403,访问受限,,,,访问受限,,,0
+出版与创意,https://unsplash.com,403,访问受限,,,,访问受限,,,0
+出版与创意,https://www.flickr.com,200,加载,Cookie 或隐私提示,"This website utilizes technologies such as cookies to enable essential site functionality, as well as for analytics, personalization, and targeted advertising. ",Privacy Policy / Cookie Policy / Storage Preferences / Save / Accept All / Reject Non-Essential / Close this consent banner,本地隐藏,top,,1
+出版与创意,https://fonts.google.com,200,加载,对照：字体筛选,refresh Reset all close Preview 40px 40 Filter language Language Writing system arrow_drop_down Language arrow_drop_down sentiment_satisfied Feeling Business Fa,Reset all filters / Close filters drawer / language Language / sentiment_satisfied Feeling / Business / Fancy / Calm / Playful / Cute / Artistic,对照保留,top,,0
+出版与创意,https://www.guggenheim.org,200,加载,Cookie 或隐私提示,We use cookies to provide a more personalized website experience. By clicking “I Accept” you consent to all cookies. Click “I Decline” to continue with essentia,Learn about how we use cookies / I accept / I decline,本地隐藏,top,,1
+开源与技术服务,https://www.debian.org,200,加载,,,,无候选,,,0
+开源与技术服务,https://fedoraproject.org,200,加载,,,,无候选,,,0
+开源与技术服务,https://ubuntu.com,,访问错误,,,TimeoutError: page.goto: Timeout 18000ms exceeded.,访问错误,,,0
+开源与技术服务,https://www.postgresql.org,200,加载,,,,无候选,,,0
+开源与技术服务,https://www.sqlite.org,200,加载,,,,无候选,,,0
+开源与技术服务,https://go.dev,200,加载,Cookie 或隐私提示,go.dev uses cookies from Google to deliver and enhance the quality of its services and to analyze traffic. Learn more. Okay,Learn more. / Okay,本地隐藏,top,,1
+开源与技术服务,https://www.php.net,200,加载,,,,无候选,,,0
+开源与技术服务,https://www.elastic.co,200,加载,,,,无候选,,,0
+开源与技术服务,https://www.gitlab.com,200,加载,,,,无候选,,,0
+开源与技术服务,https://sentry.io,200,加载,,,,无候选,,,0
+国际与地方服务,https://www.oecd.org,403,访问受限,,,,访问受限,,,0
+国际与地方服务,https://www.worldbank.org,200,加载,,,,无候选,,,0
+国际与地方服务,https://www.unicef.org,200,加载,Cookie 或隐私提示,"About cookies on UNICEF.org We use cookies to enhance your experience, analyze site performance, and deliver personalized content and ads. You can accept all co",Cookie Policy / Privacy Policy. / Accept all / Reject all / Open consent dialog,本地隐藏,top,,1
+国际与地方服务,https://www.icrc.org,403,访问受限,,,,访问受限,,,0
+国际与地方服务,https://www.europeana.eu,403,访问受限,,,,访问受限,,,0
+国际与地方服务,https://www.nationalgallery.org.uk,200,加载,Cookie 或隐私提示,"Responsible use of your data We and our 12 partners process your personal data, e.g. your IP-number, using technology such as cookies to store and access inform",our 12 partners / details section / Accept all cookies / Set preferences / Reject all cookies,本地隐藏,top,,1
+国际与地方服务,https://www.nga.gov,403,访问受限,,,,访问受限,,,0
+国际与地方服务,https://www.royalparks.org.uk,200,加载,Cookie 或隐私提示,"We Care About Your Privacy We and our 3 partners store and access personal data, like browsing data or unique identifiers, on your device. Selecting I Accept en","List of Partners (vendors) / I Accept / Reject All / Show Purposes, Opens the preference center dialog",本地隐藏,top,,1
+国际与地方服务,https://www.paris.fr,200,加载,,,,无候选,,,0
+国际与地方服务,https://www.sydneyoperahouse.com,200,加载,,,,无候选,,,0

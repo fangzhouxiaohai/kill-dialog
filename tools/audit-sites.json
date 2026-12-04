@@ -1,0 +1,16 @@
+{
+  "新闻与杂志": ["www.theguardian.com/international", "www.bbc.com/news", "www.reuters.com", "apnews.com", "www.cnn.com", "www.nytimes.com", "www.lemonde.fr", "www.spiegel.de", "www.nhk.or.jp", "www.aljazeera.com"],
+  "消费与零售": ["www.ikea.com/us/en/", "www.glossier.com", "www.nike.com", "www.adidas.com/us", "www.sephora.com", "www.allbirds.com", "www.patagonia.com", "www.uniqlo.com/us/en/", "www.etsy.com", "www.target.com"],
+  "企业与协作": ["www.intercom.com", "www.notion.com", "www.atlassian.com", "asana.com", "www.figma.com", "www.canva.com", "www.dropbox.com", "www.hubspot.com", "zoom.us", "slack.com"],
+  "开发与文档": ["github.com", "developer.mozilla.org/en-US/", "stackoverflow.com", "www.python.org", "nodejs.org/en", "react.dev", "www.rust-lang.org", "docs.docker.com", "kubernetes.io", "www.cloudflare.com"],
+  "教育与科学": ["www.coursera.org", "www.edx.org", "www.khanacademy.org", "ocw.mit.edu", "www.duolingo.com", "www.nature.com", "www.science.org", "arxiv.org", "www.nasa.gov", "www.esa.int"],
+  "旅行与出行": ["www.booking.com", "www.airbnb.com", "www.tripadvisor.com", "www.lonelyplanet.com", "www.expedia.com", "www.skyscanner.com", "www.amtrak.com", "www.bahn.de", "www.japan-guide.com", "www.qantas.com"],
+  "社区与影音": ["www.reddit.com", "www.youtube.com", "www.twitch.tv", "vimeo.com", "www.imdb.com", "soundcloud.com", "www.pinterest.com", "www.deviantart.com", "www.goodreads.com", "letterboxd.com"],
+  "设计与文化": ["www.behance.net", "dribbble.com", "www.awwwards.com", "www.dezeen.com", "www.archdaily.com", "www.moma.org", "www.tate.org.uk", "www.metmuseum.org", "www.si.edu", "www.louvre.fr/en"],
+  "中文与亚洲站点": ["www.zhihu.com", "www.csdn.net", "www.bilibili.com", "www.douban.com", "www.sina.com.cn", "www.sohu.com", "www.163.com", "www.yahoo.co.jp", "www.rakuten.co.jp", "www.naver.com"],
+  "公共服务与参考": ["www.wikipedia.org", "archive.org", "www.britannica.com", "www.openstreetmap.org", "www.gov.uk", "www.service-public.fr", "www.un.org", "www.who.int", "www.loc.gov", "www.weather.gov"],
+  "食品与生活": ["www.lego.com/en-us", "www.crocs.com", "www.lush.com/us/en_us", "www.decathlon.com", "www.rei.com", "www.underarmour.com", "www.williams-sonoma.com", "www.kingarthurbaking.com", "www.epicurious.com", "www.seriouseats.com"],
+  "出版与创意": ["www.theatlantic.com", "www.wired.com", "www.newyorker.com", "www.smithsonianmag.com", "www.blender.org", "www.pexels.com", "unsplash.com", "www.flickr.com", "fonts.google.com", "www.guggenheim.org"],
+  "开源与技术服务": ["www.debian.org", "fedoraproject.org", "ubuntu.com", "www.postgresql.org", "www.sqlite.org", "go.dev", "www.php.net", "www.elastic.co", "www.gitlab.com", "sentry.io"],
+  "国际与地方服务": ["www.oecd.org", "www.worldbank.org", "www.unicef.org", "www.icrc.org", "www.europeana.eu", "www.nationalgallery.org.uk", "www.nga.gov", "www.royalparks.org.uk", "www.paris.fr", "www.sydneyoperahouse.com"]
+}

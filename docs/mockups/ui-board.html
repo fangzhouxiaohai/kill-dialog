@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Kill-Dialog · 界面设计板</title>
+<style>
+  :root{
+    --canvas:#14161A; --bg:#0E1013; --panel:#15181D; --panel2:#1A1E24;
+    --line:#232830; --line2:#2E3540; --hover:#1E232A;
+    --text:#E7EAF0; --text2:#98A1B0; --text3:#868F9E;
+    --accent:#35B08A; --accent-ink:#06130E; --accent-soft:rgba(53,176,138,.13);
+    --amber:#D9A03C; --amber-soft:rgba(217,160,60,.12);
+    --red:#D9534F; --lock:#7A8494; --lock-soft:rgba(122,132,148,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    width:1960px;background:var(--canvas);color:var(--text);
+    font-family:-apple-system,"SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    font-size:13px;-webkit-font-smoothing:antialiased;
+  }
+  .board{padding:30px 32px 40px;display:grid;grid-template-columns:1360px 480px;gap:28px 32px}
+  .artboard{position:relative}
+  .label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--text3);margin:0 0 10px 2px}
+  .num{font-variant-numeric:tabular-nums}
+  svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  /* ── 主窗口 ───────────────────────────── */
+  .win{
+    width:1360px;height:880px;background:var(--bg);border:1px solid #262B33;border-radius:12px;
+    overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,.55);
+  }
+  .titlebar{height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);background:#101318}
+  .dot{width:11px;height:11px;border-radius:50%;background:#3A3F47}
+  .titlebar .t{margin-left:12px;font-size:11.5px;color:var(--text3)}
+  .body{flex:1;display:flex;min-height:0}
+
+  .side{width:224px;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px 12px}
+  .brand{display:flex;align-items:center;gap:9px;padding:2px 8px 16px}
+  .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(160deg,#35B08A,#1F6F58);
+        display:flex;align-items:center;justify-content:center;color:#06130E}
+  .mark svg{width:15px;height:15px;stroke-width:2}
+  .brand .n{font-size:13.5px;font-weight:600;letter-spacing:.01em}
+  .brand .v{font-size:10px;color:var(--text3);margin-top:1px}
+
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav a{
+    display:flex;align-items:center;gap:9px;height:32px;padding:0 9px;border-radius:7px;
+    color:var(--text2);text-decoration:none;font-size:12.5px;position:relative;
+  }
+  .nav a .c{margin-left:auto;font-size:10.5px;color:var(--text3);padding:1px 6px;border-radius:99px;background:#1D2229}
+  .nav a.on{background:rgba(255,255,255,.055);color:var(--text);font-weight:500}
+  .nav a.on::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--accent)}
+  .side .spacer{flex:1}
+  .status{margin:0 2px 10px;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+  .status .l1{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500}
+  .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(53,176,138,.16)}
+  .status .l2{font-size:10.5px;color:var(--text3);margin:6px 0 10px 14px}
+  .btn-pause{
+    width:100%;height:27px;border-radius:6px;border:1px solid var(--line2);background:#171B21;
+    color:var(--text2);font-size:11.5px;display:flex;align-items:center;justify-content:center;gap:6px
+  }
+  .perm{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text3);padding:0 4px}
+  .perm .ok{color:var(--accent)}
+
+  .main{flex:1;padding:22px 26px 18px;display:flex;flex-direction:column;gap:14px;min-width:0;overflow:hidden}
+  .ph{display:flex;align-items:flex-end;gap:12px}
+  .ph h1{margin:0;font-size:21px;font-weight:600;letter-spacing:-.01em}
+  .ph .sub{font-size:11.5px;color:var(--text3);margin-bottom:3px}
+  .ph .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#12161B}
+  .seg span{padding:6px 11px;font-size:11.5px;color:var(--text3);border-right:1px solid var(--line)}
+  .seg span:last-child{border-right:0}
+  .seg span.on{background:#1D2229;color:var(--text)}
+  .btn{height:30px;padding:0 12px;border-radius:7px;font-size:12px;display:inline-flex;align-items:center;gap:6px;
+       border:1px solid var(--line2);background:#171B21;color:var(--text)}
+  .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+  .btn.gho{background:transparent}
+  .kbd{font-size:10px;color:var(--text3);border:1px solid var(--line2);border-radius:4px;padding:0 4px;margin-left:2px}
+  .btn.pri .kbd{color:rgba(6,19,14,.6);border-color:rgba(6,19,14,.25)}
+
+  .banner{
+    display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:9px;
+    background:var(--amber-soft);border:1px solid rgba(217,160,60,.28)
+  }
+  .banner .txt{font-size:12px;color:#E8D3AC;line-height:1.45}
+  .banner .txt b{color:#F0C878;font-weight:600}
+  .banner .act{margin-left:auto;display:flex;gap:8px}
+  .b-mini{height:26px;padding:0 10px;border-radius:6px;font-size:11.5px;display:inline-flex;align-items:center;
+          border:1px solid rgba(217,160,60,.45);color:#F0C878}
+  .b-mini.solid{background:var(--amber);border-color:var(--amber);color:#2A1D05;font-weight:600}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .stat{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px;position:relative;overflow:hidden}
+  .stat .k{font-size:11px;color:var(--text3)}
+  .stat .v{font-size:25px;font-weight:600;letter-spacing:-.02em;margin:5px 0 2px}
+  .stat .d{font-size:10.5px;color:var(--text3)}
+  .stat .d .up{color:var(--accent)}
+  .stat .spark{position:absolute;right:10px;bottom:10px;width:56px;height:22px;opacity:.5}
+
+  .cols{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;min-height:0}
+  .card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:13px 14px;min-width:0}
+  .ch{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .ch .t{font-size:12px;font-weight:600}
+  .ch .s{font-size:10.5px;color:var(--text3)}
+  .ch .r{margin-left:auto;font-size:10.5px;color:var(--text3)}
+
+  .bars{display:flex;align-items:flex-end;gap:14px;height:100px;padding:0 2px 0 2px}
+  .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+  .bar .b{width:100%;border-radius:3px 3px 0 0;background:linear-gradient(180deg,rgba(53,176,138,.85),rgba(53,176,138,.22))}
+  .bar.dim .b{background:linear-gradient(180deg,rgba(152,161,176,.35),rgba(152,161,176,.1))}
+  .bar .x{font-size:10px;color:var(--text3)}
+
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:13px;padding-top:11px;border-top:1px solid var(--line);font-size:10.5px;color:var(--text3);align-items:center}
+  .legend .dotx{width:6px;height:6px;border-radius:2px;margin-right:5px;display:inline-block;vertical-align:1px}
+  .legend b{color:var(--text2);font-weight:500;margin-left:4px}
+  .card.col{display:flex;flex-direction:column}
+  .sfoot{margin-top:auto;padding-top:11px;border-top:1px solid var(--line);font-size:10.5px;color:var(--text3);display:flex;align-items:center}
+  .sfoot .go{margin-left:auto;color:var(--accent)}
+  .dist{display:flex;flex-direction:column;gap:9px;margin-top:2px}
+  .drow{font-size:11px;color:var(--text2)}
+  .drow .top{display:flex;justify-content:space-between;margin-bottom:4px}
+  .drow .top .n{color:var(--text3)}
+  .track{height:5px;border-radius:3px;background:#1D2229;overflow:hidden}
+  .track i{display:block;height:100%;border-radius:3px;background:var(--accent);opacity:.75}
+
+  .sug{display:flex;flex-direction:column}
+  .srow{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--line)}
+  .srow:first-child{border-top:0}
+  .thumb{width:44px;height:34px;border-radius:5px;background:#20252D;border:1px solid var(--line2);flex:none;
+         display:flex;flex-direction:column;justify-content:center;gap:3px;padding:5px}
+  .thumb i{display:block;height:2px;border-radius:2px;background:#39404B}
+  .thumb i:first-child{width:70%;background:#4A525F}
+  .thumb i:last-child{width:40%}
+  .srow .meta{min-width:0}
+  .srow .nm{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .srow .sb{font-size:10px;color:var(--text3);margin-top:2px}
+  .srow .acts{margin-left:auto;display:flex;gap:5px}
+  .mini{height:23px;padding:0 8px;font-size:10.5px;border-radius:5px;border:1px solid var(--line2);
+        color:var(--text2);display:inline-flex;align-items:center;gap:4px;background:#171B21}
+  .mini.a{color:var(--accent);border-color:rgba(53,176,138,.35)}
+
+  .tbl{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+  .tbl .hd,.tbl .rw{display:grid;grid-template-columns:78px 150px 1fr 92px 1fr 62px 74px;gap:10px;align-items:center;padding:0 14px}
+  .tbl .hd{height:31px;font-size:10.5px;color:var(--text3);border-bottom:1px solid var(--line);background:#12161B}
+  .tbl .rw{height:35px;font-size:11.5px;border-bottom:1px solid rgba(35,40,48,.7)}
+  .tbl .rw:last-child{border-bottom:0}
+  .tbl .dim{color:var(--text3)}
+  .chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:2px 7px;border-radius:99px;
+        background:#20252D;color:var(--text2);white-space:nowrap}
+  .chip.a{background:var(--accent-soft);color:#7FD9BC}
+  .chip.w{background:var(--amber-soft);color:#E8C07F}
+  .chip.l{background:var(--lock-soft);color:#9AA4B2}
+  .undo{font-size:10.5px;color:var(--accent);display:inline-flex;align-items:center;gap:3px}
+
+  /* ── 探测面板 ─────────────────────────── */
+  .panel{
+    width:480px;background:var(--panel);border:1px solid #2C333D;border-radius:11px;overflow:hidden;
+    box-shadow:0 26px 60px rgba(0,0,0,.62)
+  }
+  .panel .tb{height:40px;display:flex;align-items:center;gap:8px;padding:0 13px;border-bottom:1px solid var(--line);background:#12161B}
+  .panel .tb .t{font-size:12.5px;font-weight:600}
+  .panel .tb .c{font-size:10px;padding:2px 7px;border-radius:99px;background:#20252D;color:var(--text2)}
+  .panel .tb .r{margin-left:auto;font-size:10.5px;color:var(--text3);display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .prow{display:flex;align-items:center;gap:9px;padding:9px 13px;border-bottom:1px solid rgba(35,40,48,.75)}
+  .prow.locked{background:rgba(122,132,148,.045)}
+  .cb{width:14px;height:14px;border-radius:4px;border:1px solid var(--line2);flex:none;display:flex;align-items:center;justify-content:center}
+  .cb.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .cb.on svg{width:10px;height:10px;stroke-width:3}
+  .cb.dis{opacity:.35}
+  .idx{width:14px;font-size:10px;color:var(--text3);text-align:center;flex:none}
+  .prow .meta{min-width:0;flex:1}
+  .prow .nm{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prow .sb{font-size:10px;color:var(--text3);margin-top:3px;display:flex;align-items:center;gap:5px}
+  .conf{width:34px;height:3px;border-radius:2px;background:#242A33;position:relative;flex:none}
+  .conf i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--accent)}
+  .conf.warn i{background:var(--amber)}
+  .panel .ft{display:flex;gap:7px;padding:11px 13px;border-top:1px solid var(--line);background:#12161B}
+  .panel .ft .btn{height:28px;font-size:11.5px;flex:1;justify-content:center}
+  .panel .ft .btn.pri{flex:1.2}
+
+  /* ── 托盘 / toast ─────────────────────── */
+  .tray{width:320px;background:#191D23;border:1px solid #2C333D;border-radius:11px;overflow:hidden;
+        box-shadow:0 20px 48px rgba(0,0,0,.6)}
+  .tray .top{padding:11px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .tray .top .t{font-size:12px;font-weight:600}
+  .tray .top .s{font-size:10.5px;color:var(--text3);margin-left:auto}
+  .titem{display:flex;align-items:center;gap:9px;height:31px;padding:0 13px;font-size:12px;color:var(--text)}
+  .titem .r{margin-left:auto;font-size:10.5px;color:var(--text3)}
+  .tsep{height:1px;background:var(--line);margin:5px 0}
+  .titem.tog{color:var(--text2)}
+  .sw{width:26px;height:15px;border-radius:99px;background:#2A3139;margin-left:auto;position:relative;flex:none}
+  .sw i{position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#8A93A1}
+  .sw.on{background:rgba(217,160,60,.85)}
+  .sw.on i{left:13px;background:#2A1D05}
+
+  .toast{width:320px;background:#191D23;border:1px solid #2C333D;border-radius:10px;overflow:hidden;
+         box-shadow:0 16px 40px rgba(0,0,0,.55)}
+  .toast .r1{display:flex;align-items:center;gap:8px;padding:10px 12px}
+  .toast .r1 .t{font-size:11.5px}
+  .toast .r1 .a{margin-left:auto;font-size:11px;color:var(--accent);font-weight:500}
+  .toast .bar{height:2px;background:#242A33}
+  .toast .bar i{display:block;height:100%;width:38%;background:var(--accent);opacity:.8}
+
+  .col-right{display:flex;flex-direction:column;gap:14px}
+  .note{font-size:11px;color:var(--text3);line-height:1.6;margin:0 2px}
+  .note b{color:var(--text2);font-weight:500}
+
+  body.only-main{width:1424px}
+  body.only-main .board{grid-template-columns:1360px}
+  body.only-main .col-right{display:none}
+  body.only-panels{width:512px}
+  body.only-panels .board{grid-template-columns:480px}
+  body.only-panels #ab-main{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.6 8.2-8 9-4.4-.8-8-4-8-9V6z"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l4.2-3.2"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6"/><path d="M12 12l6.2-6.2"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.5h3l1.8-2h6.4l1.8 2h3V19H4z"/><circle cx="12" cy="13.4" r="3.1"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9.5 5.5v13M14.5 5.5v13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14.5L4 9.5l5-5"/><path d="M4 9.5h9.2a6 6 0 1 1 0 12H7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+</svg>
+
+<div class="board">
+
+  <!-- ═══ A 主窗口 ═══ -->
+  <div class="artboard" id="ab-main">
+    <p class="label">A · 主窗口 · 概览（深色主题 1360 × 880）</p>
+    <div class="win">
+      <div class="titlebar">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <span class="t">Kill-Dialog · 概览</span>
+      </div>
+      <div class="body">
+
+        <aside class="side">
+          <div class="brand">
+            <div class="mark"><svg class="i" viewBox="0 0 24 24"><use href="#i-shield"/></svg></div>
+            <div>
+              <div class="n">Kill-Dialog</div>
+              <div class="v">0.1.0 · macOS</div>
+            </div>
+          </div>
+          <nav class="nav">
+            <a class="on" href="#"><svg class="i" viewBox="0 0 24 24"><use href="#i-gauge"/></svg>概览</a>
+            <a href="#"><svg class="i" viewBox="0 0 24 24"><use href="#i-list"/></svg>自动关闭名单<span class="c num">23</span></a>
+            <a href="#"><svg class="i" viewBox="0 0 24 24"><use href="#i-clock"/></svg>事件日志<span class="c num">1.2k</span></a>
+            <a href="#"><svg class="i" viewBox="0 0 24 24"><use href="#i-grid"/></svg>应用与站点</a>
+            <a href="#"><svg class="i" viewBox="0 0 24 24"><use href="#i-gear"/></svg>设置</a>
+          </nav>
+          <div class="spacer"></div>
+          <div class="status">
+            <div class="l1"><span class="pulse"></span>保护中</div>
+            <div class="l2">已运行 6 天 4 小时</div>
+            <div class="btn-pause"><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><use href="#i-pause"/></svg>暂停 30 分钟<span class="kbd">⌘⇧K</span></div>
+          </div>
+          <div class="perm"><span class="ok">✓</span>辅助功能已授权 · 屏幕录制未开启</div>
+        </aside>
+
+        <main class="main">
+          <div class="ph">
+            <h1>概览</h1>
+            <span class="sub">实时监视中 · 2 秒前更新</span>
+            <div class="right">
+              <div class="seg"><span class="on">今日</span><span>7 天</span><span>30 天</span></div>
+              <button class="btn gho"><svg class="i" viewBox="0 0 24 24"><use href="#i-cam"/></svg>一键截取<span class="kbd">⌘⇧S</span></button>
+              <button class="btn pri"><svg class="i" viewBox="0 0 24 24"><use href="#i-radar"/></svg>一键探测<span class="kbd">⌘⇧P</span></button>
+            </div>
+          </div>
+
+          <div class="banner">
+            <svg class="i" viewBox="0 0 24 24" style="color:#E8C07F"><use href="#i-eye"/></svg>
+            <div class="txt"><b>观察模式</b> · 最近 3 天本可关闭 <b class="num">128</b> 个弹窗，正在只记录不动作。</div>
+            <div class="act">
+              <div class="b-mini solid">开始自动关闭</div>
+              <div class="b-mini">继续观察</div>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="k">今日已关闭</div>
+              <div class="v num">31</div>
+              <div class="d"><span class="up">▲ 12%</span> 对比昨日</div>
+              <svg class="spark" viewBox="0 0 56 22"><polyline points="0,18 8,14 16,16 24,9 32,12 40,6 48,9 56,4" fill="none" stroke="#35B08A" stroke-width="1.6"/></svg>
+            </div>
+            <div class="stat">
+              <div class="k">本周累计</div>
+              <div class="v num">186</div>
+              <div class="d">平均 26 / 天</div>
+              <svg class="spark" viewBox="0 0 56 22"><polyline points="0,14 8,16 16,10 24,13 32,8 40,11 48,7 56,9" fill="none" stroke="#35B08A" stroke-width="1.6"/></svg>
+            </div>
+            <div class="stat">
+              <div class="k">自动关闭名单</div>
+              <div class="v num">23</div>
+              <div class="d">其中 <span class="up">21</span> 条生效中</div>
+            </div>
+            <div class="stat">
+              <div class="k">误关回退</div>
+              <div class="v num">0</div>
+              <div class="d">硬保护拦截 <span class="num">7</span> 次</div>
+            </div>
+          </div>
+
+          <div class="cols">
+            <div class="card">
+              <div class="ch">
+                <span class="t">近 7 天关闭</span>
+                <span class="s">共 186 个 · 平均延迟 208ms</span>
+                <span class="r">按分类 ▾</span>
+              </div>
+              <div class="bars">
+                <div class="bar"><div class="b" style="height:54px"></div><span class="x">周二</span></div>
+                <div class="bar"><div class="b" style="height:70px"></div><span class="x">周三</span></div>
+                <div class="bar"><div class="b" style="height:46px"></div><span class="x">周四</span></div>
+                <div class="bar"><div class="b" style="height:82px"></div><span class="x">周五</span></div>
+                <div class="bar dim"><div class="b" style="height:28px"></div><span class="x">周六</span></div>
+                <div class="bar dim"><div class="b" style="height:36px"></div><span class="x">周日</span></div>
+                <div class="bar"><div class="b" style="height:62px"></div><span class="x">今天</span></div>
+              </div>
+              <div class="legend">
+                <span><span class="dotx" style="background:#35B08A"></span>营销广告<b class="num">96</b></span>
+                <span><span class="dotx" style="background:#4E9E86"></span>客服邀约<b class="num">38</b></span>
+                <span><span class="dotx" style="background:#3F7C8C"></span>教程引导<b class="num">27</b></span>
+                <span><span class="dotx" style="background:#6B7483"></span>客户端推广<b class="num">25</b></span>
+              </div>
+            </div>
+
+            <div class="card col">
+              <div class="ch"><span class="t">待确认建议</span><span class="c chip w">3</span><span class="r">阈值 0.60–0.85</span></div>
+              <div class="sug">
+                <div class="srow">
+                  <div class="thumb"><i></i><i></i><i></i></div>
+                  <div class="meta">
+                    <div class="nm">下载APP，体验更流畅</div>
+                    <div class="sb">0.78 · 客户端推广 · example.com</div>
+                  </div>
+                  <div class="acts">
+                    <span class="mini a">加入名单</span><span class="mini">忽略</span>
+                  </div>
+                </div>
+                <div class="srow">
+                  <div class="thumb"><i></i><i></i><i></i></div>
+                  <div class="meta">
+                    <div class="nm">需要我帮您吗？</div>
+                    <div class="sb">0.72 · 客服邀约 · shop.example</div>
+                  </div>
+                  <div class="acts">
+                    <span class="mini a">加入名单</span><span class="mini">忽略</span>
+                  </div>
+                </div>
+                <div class="srow">
+                  <div class="thumb"><i></i><i></i><i></i></div>
+                  <div class="meta">
+                    <div class="nm">新版本功能介绍（第 2 步 / 共 5 步）</div>
+                    <div class="sb">0.66 · 教程引导 · app.local</div>
+                  </div>
+                  <div class="acts">
+                    <span class="mini a">加入名单</span><span class="mini">忽略</span>
+                  </div>
+                </div>
+              </div>
+              <div class="sfoot">低置信度需要你拍板 · 共 <span class="num" style="margin:0 3px">12</span> 条 <span class="go">查看全部 →</span></div>
+            </div>
+          </div>
+
+          <div class="tbl">
+            <div class="hd"><span>时间</span><span>应用</span><span>内容摘要</span><span>分类</span><span>判定依据</span><span>耗时</span><span>撤销</span></div>
+            <div class="rw">
+              <span class="dim num">10:24</span><span>Chrome</span><span>限时特惠 · 立即领取</span><span><span class="chip">营销广告</span></span>
+              <span class="dim">关键词 + 右下角锚定</span><span class="dim num">210ms</span><span class="undo"><svg class="i" viewBox="0 0 24 24" style="width:11px;height:11px"><use href="#i-undo"/></svg>撤销</span>
+            </div>
+            <div class="rw">
+              <span class="dim num">10:11</span><span>迅雷</span><span>今日推荐 · 会员 8 折</span><span><span class="chip">营销广告</span></span>
+              <span class="dim">应用规则 app.thunder</span><span class="dim num">180ms</span><span class="undo"><svg class="i" viewBox="0 0 24 24" style="width:11px;height:11px"><use href="#i-undo"/></svg>撤销</span>
+            </div>
+            <div class="rw">
+              <span class="dim num">09:58</span><span>飞书</span><span>新版本功能介绍</span><span><span class="chip a">教程引导</span></span>
+              <span class="dim">SDK: appcues</span><span class="dim num">240ms</span><span class="undo"><svg class="i" viewBox="0 0 24 24" style="width:11px;height:11px"><use href="#i-undo"/></svg>撤销</span>
+            </div>
+            <div class="rw">
+              <span class="dim num">09:46</span><span>Safari</span><span>需要我帮您吗？</span><span><span class="chip a">客服邀约</span></span>
+              <span class="dim">SDK: intercom（双通道）</span><span class="dim num">198ms</span><span class="undo"><svg class="i" viewBox="0 0 24 24" style="width:11px;height:11px"><use href="#i-undo"/></svg>撤销</span>
+            </div>
+            <div class="rw">
+              <span class="dim num">09:31</span><span>微信</span><span>开通会员享 8 折</span><span><span class="chip">会员升级</span></span>
+              <span class="dim">关键词 开通/会员</span><span class="dim num">205ms</span><span class="dim">—</span>
+            </div>
+            <div class="rw">
+              <span class="dim num">09:12</span><span>钉钉</span><span>升级到专业版</span><span><span class="chip">会员升级</span></span>
+              <span class="dim">关键词 升级/专业版</span><span class="dim num">196ms</span><span class="undo"><svg class="i" viewBox="0 0 24 24" style="width:11px;height:11px"><use href="#i-undo"/></svg>撤销</span>
+            </div>
+            <div class="rw">
+              <span class="dim num">08:47</span><span>Edge</span><span>允许本站发送通知？</span><span><span class="chip a">通知授权</span></span>
+              <span class="dim">文案规则 notificationAsk</span><span class="dim num">175ms</span><span class="dim">—</span>
+            </div>
+            <div class="rw">
+              <span class="dim num">08:31</span><span>百度网盘</span><span>开通超级会员</span><span><span class="chip">会员升级</span></span>
+              <span class="dim">应用规则 app.baidupan</span><span class="dim num">220ms</span><span class="undo"><svg class="i" viewBox="0 0 24 24" style="width:11px;height:11px"><use href="#i-undo"/></svg>撤销</span>
+            </div>
+            <div class="rw">
+              <span class="dim num">08:12</span><span>Chrome</span><span>给个好评吧</span><span><span class="chip a">调研评分</span></span>
+              <span class="dim">SDK: hotjar</span><span class="dim num">188ms</span><span class="dim">—</span>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 右列 ═══ -->
+  <div class="col-right">
+    <div class="artboard">
+      <p class="label">B · 一键探测 · 结果面板（480 宽）</p>
+      <div class="panel">
+        <div class="tb">
+          <svg class="i" viewBox="0 0 24 24" style="color:#35B08A"><use href="#i-radar"/></svg>
+          <span class="t">探测结果</span>
+          <span class="c">当前屏幕</span>
+          <span class="r"><span class="num">6</span> 个候选 · 部分扫描
+            <svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><use href="#i-x"/></svg>
+          </span>
+        </div>
+
+        <div class="prow">
+          <span class="cb on"><svg class="i" viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span class="idx num">1</span>
+          <div class="thumb"><i></i><i></i><i></i></div>
+          <div class="meta"><div class="nm">限时特惠 · 立即领取</div>
+            <div class="sb"><span class="conf"><i style="width:93%"></i></span><span class="num">0.93</span>· 营销广告</div></div>
+          <span class="chip a">自动关闭</span>
+        </div>
+
+        <div class="prow">
+          <span class="cb on"><svg class="i" viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span class="idx num">2</span>
+          <div class="thumb"><i></i><i></i><i></i></div>
+          <div class="meta"><div class="nm">需要我帮您吗？</div>
+            <div class="sb"><span class="conf"><i style="width:91%"></i></span><span class="num">0.91</span>· 客服邀约 · SDK</div></div>
+          <span class="chip a">自动关闭</span>
+        </div>
+
+        <div class="prow">
+          <span class="cb on"><svg class="i" viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span class="idx num">3</span>
+          <div class="thumb"><i></i><i></i><i></i></div>
+          <div class="meta"><div class="nm">下载APP，体验更流畅</div>
+            <div class="sb"><span class="conf"><i style="width:78%"></i></span><span class="num">0.78</span>· 客户端推广</div></div>
+          <span class="chip w">建议</span>
+        </div>
+
+        <div class="prow">
+          <span class="cb"></span><span class="idx num">4</span>
+          <div class="thumb"><i></i><i></i><i></i></div>
+          <div class="meta"><div class="nm">第 2 步 / 共 5 步</div>
+            <div class="sb"><span class="conf"><i style="width:88%"></i></span><span class="num">0.88</span>· 教程引导 · intro.js</div></div>
+          <span class="chip a">自动关闭</span>
+        </div>
+
+        <div class="prow locked">
+          <span class="cb dis"></span><span class="idx"><svg class="i" viewBox="0 0 24 24" style="width:11px;height:11px;color:#7A8494"><use href="#i-lock"/></svg></span>
+          <div class="thumb"><i></i><i></i><i></i></div>
+          <div class="meta"><div class="nm" style="color:#B7BFCC">是否保存对「季度报告.docx」的更改？</div>
+            <div class="sb" style="color:#7A8494">未保存确认 · 硬保护，不可操作</div></div>
+          <span class="chip l">锁定</span>
+        </div>
+
+        <div class="prow locked">
+          <span class="cb dis"></span><span class="idx"><svg class="i" viewBox="0 0 24 24" style="width:11px;height:11px;color:#7A8494"><use href="#i-lock"/></svg></span>
+          <div class="thumb"><i></i><i></i><i></i></div>
+          <div class="meta"><div class="nm" style="color:#B7BFCC">允许「某安装程序」对你的设备进行更改？</div>
+            <div class="sb" style="color:#7A8494">UAC 提权 · 硬保护，不可操作</div></div>
+          <span class="chip l">锁定</span>
+        </div>
+
+        <div class="ft">
+          <button class="btn gho">全选建议关闭 (3)</button>
+          <button class="btn">立即关闭</button>
+          <button class="btn pri">加入名单</button>
+        </div>
+      </div>
+      <p class="note" style="margin-top:10px"><b>设计要点</b>：锁定的两项永远置底、灰显、不可勾选，并直接写明"为什么不可操作"——这是信任的来源，不是限制。</p>
+    </div>
+
+    <div class="artboard">
+      <p class="label">C · 托盘菜单 & 关闭提示</p>
+      <div class="tray">
+        <div class="top"><span class="pulse"></span><span class="t">保护中</span><span class="s num">今日 31</span></div>
+        <div class="titem"><svg class="i" viewBox="0 0 24 24" style="color:#35B08A"><use href="#i-radar"/></svg>一键探测<span class="r">⌘⇧P</span></div>
+        <div class="titem"><svg class="i" viewBox="0 0 24 24" style="color:#98A1B0"><use href="#i-cam"/></svg>一键截取<span class="r">⌘⇧S</span></div>
+        <div class="titem"><svg class="i" viewBox="0 0 24 24" style="color:#98A1B0"><use href="#i-pause"/></svg>暂停 30 分钟<span class="r">⌘⇧K</span></div>
+        <div class="tsep"></div>
+        <div class="titem"><svg class="i" viewBox="0 0 24 24" style="color:#98A1B0"><use href="#i-gauge"/></svg>打开主界面</div>
+        <div class="titem tog"><svg class="i" viewBox="0 0 24 24" style="color:#D9A03C"><use href="#i-eye"/></svg>观察模式<div class="sw on"><i></i></div></div>
+        <div class="tsep"></div>
+        <div class="titem" style="color:#8A93A1">退出</div>
+      </div>
+
+      <div class="toast" style="margin-top:14px">
+        <div class="r1">
+          <svg class="i" viewBox="0 0 24 24" style="color:#35B08A"><use href="#i-check"/></svg>
+          <span class="t">已关闭「限时特惠」</span>
+          <span class="a">撤销</span>
+        </div>
+        <div class="bar"><i></i></div>
+      </div>
+      <p class="note"><b>默认不打扰</b>：关闭提示默认只出现在托盘角标，用户可开启这条 3 秒气泡；撤销窗口内点一下即可原样还原（网页层是真还原节点）。</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

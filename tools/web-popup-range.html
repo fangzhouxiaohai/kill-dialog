@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>弹窗靶场</title>
+<style>
+  body{margin:0;font-family:-apple-system,"PingFang SC",sans-serif;background:#f6f7f9;color:#222}
+  .page{max-width:760px;margin:0 auto;padding:48px 24px}
+  h1{font-size:24px}
+  p{line-height:1.8;color:#555}
+  /* 右下角促销浮层 */
+  .promo{position:fixed;right:24px;bottom:24px;width:320px;background:#fff;border-radius:12px;
+         box-shadow:0 12px 32px rgba(0,0,0,.18);padding:18px;z-index:99}
+  .promo h3{margin:0 0 8px;font-size:16px}
+  .promo p{margin:0 0 14px;font-size:13px;color:#666}
+  .promo .row{display:flex;gap:10px;justify-content:flex-end}
+  .btn{border:1px solid #d7dbe2;background:#fff;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer}
+  .btn.primary{background:#16a34a;border-color:#16a34a;color:#fff}
+  .x{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:16px;cursor:pointer;color:#888}
+  /* 右侧客服抽屉 */
+  .drawer{position:fixed;right:0;top:0;height:100%;width:320px;background:#fff;z-index:98;
+          box-shadow:-8px 0 24px rgba(0,0,0,.12);padding:20px;box-sizing:border-box}
+  .drawer h3{margin:0 0 6px;font-size:15px}
+  .drawer .msg{font-size:13px;color:#666;margin-bottom:16px}
+  /* 居中模态 */
+  .mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:center;justify-content:center}
+  .modal{width:420px;background:#fff;border-radius:14px;padding:24px;position:relative}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>弹窗识别靶场</h1>
+  <p>这个页面用来验证 Kill-Dialog 能否识别并关闭网页弹层。下面这段正文应该始终保留，不能被误关。</p>
+  <p>包含：右下角促销浮层、右侧客服抽屉、居中模态与遮罩。每个弹层都有关闭按钮。</p>
+</div>
+
+<div class="promo" id="promo">
+  <button class="x" onclick="document.getElementById('promo').remove()" aria-label="关闭">×</button>
+  <h3>限时特惠 · 立即领取</h3>
+  <p>开通会员享 8 折，仅剩 2 小时</p>
+  <div class="row">
+    <button class="btn">稍后再说</button>
+    <button class="btn primary">立即领取</button>
+  </div>
+</div>
+
+<div class="drawer" id="drawer">
+  <button class="x" onclick="document.getElementById('drawer').remove()" aria-label="关闭">×</button>
+  <h3>在线客服</h3>
+  <p class="msg">需要我帮您吗？通常 1 分钟内回复。</p>
+  <button class="btn">开始咨询</button>
+</div>
+
+<div class="mask" id="mask">
+  <div class="modal">
+    <button class="x" onclick="document.getElementById('mask').remove()" aria-label="关闭">×</button>
+    <h3>下载 APP，体验更流畅</h3>
+    <p>扫码下载客户端，解锁全部功能。</p>
+    <div class="row"><button class="btn" onclick="document.getElementById('mask').remove()">以后再说</button></div>
+  </div>
+</div>
+</body>
+</html>

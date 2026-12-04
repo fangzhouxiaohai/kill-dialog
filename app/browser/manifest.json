@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Kill-Dialog",
+  "version": "0.2.4",
+  "description": "识别网页广告、教程引导和其他非必要浮层。",
+  "permissions": ["storage", "activeTab", "privacy"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*", "file:///*"],
+    "all_frames": true,
+    "match_origin_as_fallback": true,
+    "js": ["policy.js", "privacy-notices.js", "nuisance.js", "content.js", "picker.js"],
+    "run_at": "document_start"
+  }]
+}

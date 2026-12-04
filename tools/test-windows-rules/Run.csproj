@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../app/windows/SingleInstance.cs" />
+    <Compile Include="../../app/windows/RegisteredRules.cs" />
+    <Compile Include="../../app/windows/PopupPolicy.cs" />
+    <Compile Include="../../app/windows/BrowserBubble.cs" />
+    <EmbeddedResource Include="../../app/shared/policy.json" LogicalName="KillDialog.Policy.json" />
+    <Compile Include="../../app/windows/VisualSignature.cs" />
+  </ItemGroup>
+</Project>

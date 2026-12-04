@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kill-Dialog</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.6 8.2-8 9-4.4-.8-8-4-8-9V6z"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l4.2-3.2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6"/><path d="M12 12l6.2-6.2"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.5h3l1.8-2h6.4l1.8 2h3V19H4z"/><circle cx="12" cy="13.4" r="3.1"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9.5 5.5v13M14.5 5.5v13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14.5L4 9.5l5-5"/><path d="M4 9.5h9.2a6 6 0 1 1 0 12H7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></symbol>
+</svg>
+
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark"><svg class="i" viewBox="0 0 24 24"><use href="#i-shield"/></svg></div>
+      <div>
+        <div class="n">Kill-Dialog</div>
+        <div class="v" id="ver">0.2.2 · macOS</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <a data-page="overview" class="on"><svg class="i" viewBox="0 0 24 24"><use href="#i-gauge"/></svg>概览</a>
+      <a data-page="rules"><svg class="i" viewBox="0 0 24 24"><use href="#i-list"/></svg>自动关闭名单<span class="c num" id="cnt-rules">0</span></a>
+      <a data-page="logs"><svg class="i" viewBox="0 0 24 24"><use href="#i-clock"/></svg>事件日志<span class="c num" id="cnt-logs">0</span></a>
+      <a data-page="apps"><svg class="i" viewBox="0 0 24 24"><use href="#i-grid"/></svg>应用与站点</a>
+      <a data-page="settings"><svg class="i" viewBox="0 0 24 24"><use href="#i-gear"/></svg>设置</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="status">
+      <div class="l1"><span class="pulse" id="dot"></span><span id="state-text">启动中…</span></div>
+      <div class="l2" id="state-sub">正在读取状态</div>
+      <button class="btn" id="btn-pause" style="width:100%;justify-content:center">
+        <svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><use href="#i-pause"/></svg>暂停 30 分钟
+      </button>
+    </div>
+    <div class="perm" id="perm">正在检查权限…</div>
+  </aside>
+
+  <div class="rightcol">
+    <div id="permbar" class="banner hidden" style="margin:12px 26px 0"></div>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+
+<div class="overlay hidden" id="ov-probe"></div>
+<div class="overlay hidden" id="ov-capture"></div>
+<div id="toast" class="hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

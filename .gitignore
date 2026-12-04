@@ -1,0 +1,14 @@
+.DS_Store
+/dist/
+/app/macos/.cache/
+/app/macos/build/
+bin/
+obj/
+node_modules/
+__pycache__/
+.env
+.env.local
+*.keychain-db
+*.p12
+*.pfx
+*.key

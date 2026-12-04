@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Kill-Dialog</title>
+<style>body { font: 14px system-ui; min-width: 272px; padding: 12px; } select { margin-left: 8px; } fieldset { border: 0; padding: 0; margin: 12px 0; } legend { font-weight: 600; margin-bottom: 4px; } #categories { display:grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; } #categories label { display:flex; align-items:center; } #browser-prompts label { display:block; margin:4px 0; } #browser-prompts small { display:block; } [hidden], #browser-prompts [hidden] { display:none; }</style>
+<label>运行模式<select id="mode"><option value="shadow">观察</option><option value="auto" selected>自动关闭</option><option value="off">停用</option></select></label>
+<fieldset id="browser-prompts" hidden><legend>阻止浏览器主动询问</legend>
+<label hidden><input type="checkbox" id="browserTranslation">是否翻译网页<small></small></label>
+<label hidden><input type="checkbox" id="browserSavePassword">是否保存账号密码<small></small></label>
+</fieldset>
+<fieldset><legend>网页浮层</legend><div id="categories"></div></fieldset>
+<p id="counts"></p>
+<button id="pick">点选要关闭的浮窗</button>
+<div id="picked"></div>
+<script src="policy.js"></script>
+<script src="browser-prompts.js"></script>
+<script src="popup.js"></script>
+</html>
