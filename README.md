@@ -2,6 +2,8 @@
 
 弹窗终结者常驻菜单栏或系统托盘，识别促销、升级推介、教程、调查和网页浮层，也可以登记特定弹窗供下次自动处理。
 
+[下载 Mac 安装包 0.2.5（含 Safari 扩展）](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.5/Kill-Dialog-0.2.5-macos-universal.dmg) · [下载 Chrome / Edge 扩展 0.2.4](https://github.com/fangzhouxiaohai/kill-dialog/releases/download/v0.2.5/Kill-Dialog-0.2.4-browser.zip) · [发行说明与 SHA-256 校验值](https://github.com/fangzhouxiaohai/kill-dialog/releases/tag/v0.2.5)
+
 ## 开源协议与免责声明
 
 弹窗终结者采用 MIT-0（MIT 无署名许可）。个人和企业均可免费使用、复制、修改、合并、发布、分发、再许可或销售本软件，也可以将其集成到闭源商业产品中。无需署名，无需公开修改后的源码。完整条款见 [LICENSE](./LICENSE)。
@@ -12,7 +14,9 @@
 
 ### macOS 0.2.5
 
-按下方[构建步骤](#构建)生成并打开 `dist/Kill-Dialog-0.2.5-macos-universal.dmg`。桌面应用支持 macOS 13 以上、Intel 和 Apple Silicon。打开菜单栏的设置，选择「自动关闭」，即可逐项控制桌面提示。在 Chromium 系浏览器中，「已弹出的翻译面板」和「保存或更新密码提示」都需要显式开启。识别后仅使用该气泡内的关闭控件。
+打开下载的 DMG，将 `KillDialog.app` 拖入「应用程序」并从那里启动。支持 macOS 13 及以上版本，兼容 Intel 和 Apple Silicon。此版本使用本地签名，尚未经过 Apple 公证，首次启动时系统可能提示无法验证开发者。[Apple 首次打开说明](https://support.apple.com/zh-cn/102445)
+
+打开菜单栏的设置，选择「自动关闭」，即可逐项控制桌面提示。在 Chromium 系浏览器中，「已弹出的翻译面板」和「保存或更新密码提示」都需要显式开启。识别后仅使用该气泡内的关闭控件。
 
 再次打开应用会显示当前实例。Mac 同机只保留一个监视器，包括从 Finder、命令行或另一份程序副本启动。辅助功能设置变更后可点「重新检查」，程序也会自动刷新状态。
 
@@ -22,7 +26,7 @@ Mac 包内含 Safari 网页扩展。Safari 网页处理默认自动选择：扩�
 
 ### Chrome / Edge / Chromium 0.2.4
 
-按下方[构建步骤](#构建)生成 `dist/Kill-Dialog-0.2.4-browser.zip`，解压到固定目录，在扩展管理页打开开发者模式，选择「加载已解压的扩展程序」。更新时保留同一目录。网页处理默认使用自动模式，已有的模式选择会保留。
+将下载的扩展 ZIP 解压到固定目录。打开 Chrome 的 `chrome://extensions` 或 Edge 的 `edge://extensions`，启用「开发者模式」，点击「加载已解压的扩展程序」，选择含 `manifest.json` 的文件夹。更新时保留同一目录。网页处理默认使用自动模式，已有的模式选择会保留。
 
 打开扩展菜单，在「阻止浏览器主动询问」中分别选择「是否翻译网页」或「是否保存账号密码」。这两项默认关闭，在支持相应浏览器接口的 Chromium 上可用。启用会由浏览器直接抑制该类询问；暂停自动模式或取消勾选会解除扩展的覆盖，恢复用户原有偏好。扩展无需读取已保存的账号或密码。[Chrome 浏览器设置接口](https://developer.chrome.com/docs/extensions/reference/api/privacy)
 
